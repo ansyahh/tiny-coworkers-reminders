@@ -26,6 +26,12 @@ function assembleExcuse(): string {
   if (sentence.length < 1 || sentence.length > 150) {
     throw new Error(`excuse is ${sentence.length} characters, outside 1-150`);
   }
+  // The bounty wants exactly one sentence: a single closing period and
+  // no sentence break hiding inside the line.
+  const periods = sentence.match(/\./g)?.length ?? 0;
+  if (periods !== 1 || !sentence.endsWith(".")) {
+    throw new Error(`excuse must be one sentence, found ${periods} periods`);
+  }
   return sentence;
 }
 
